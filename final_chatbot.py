@@ -1,4 +1,3 @@
-
 import json
 import os
 
@@ -6,8 +5,11 @@ FILE_NAME = "chat_history.json"
 
 # Load previous conversations
 if os.path.exists(FILE_NAME):
-    with open(FILE_NAME, "r") as file:
-        conversation_history = json.load(file)
+    try:
+        with open(FILE_NAME, "r") as file:
+            conversation_history = json.load(file)
+    except (json.JSONDecodeError, OSError):
+        conversation_history = []
 else:
     conversation_history = []
 
@@ -39,12 +41,17 @@ def get_reply(message):
         return "I am still learning. Try asking about Python or APIs."
 
 
-print("Welcome to My AI Chatbot!")
+print("Welcome to My Python Chatbot!")
 print("Type 'history' to see previous chats.")
 print("Type 'bye' to exit.")
 
 while True:
     user_message = input("\nYou: ")
+
+    # Handle empty input
+    if not user_message.strip():
+        print("Bot: Please enter a message.")
+        continue
 
     if user_message.lower() == "bye":
         print("Bot: Goodbye!")
